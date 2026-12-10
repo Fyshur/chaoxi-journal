@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN" data-product="{{id}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta name="theme-color" content="#f7f6f1" />
+    <title>{{name}}</title>
+    <link rel="icon" href="/assets/app.png" />
+    <link rel="preload" as="font" type="font/woff2" href="/assets/journal-serif.woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/icons.css" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/dialogs.css" />
+    <link rel="stylesheet" href="/moments.css" />
+    <script src="/product.js" defer></script>
+    <script src="/app.js" defer></script>
+    <script src="/moments.js" defer></script>
+    <script src="/dialogs.js" defer></script>
+  </head>
+  <body>
+    <a href="#app" class="skip">跳至手记</a>
+    <header class="topbar">
+      <div class="nav-inner">
+        <button class="brand" data-act="home" aria-label="{{name}}首页">
+          <img src="/assets/app.png" width="36" height="36" alt="" /><span>{{name}}</span>
+        </button>
+        <nav class="tabs" aria-label="手记导航" hidden>
+          <button class="tab" data-act="tab" data-value="timeline">
+            <i aria-hidden="true" class="ic i-clock-history"></i><span>时光轴</span>
+          </button>
+          <button class="tab" data-act="tab" data-value="album">
+            <i aria-hidden="true" class="ic i-images"></i><span>相册</span>
+          </button>
+          <button class="tab" data-act="tab" data-value="favorites">
+            <i aria-hidden="true" class="ic i-heart"></i><span>珍藏</span>
+          </button>
+          <button class="tab" data-act="tab" data-value="dates">
+            <i aria-hidden="true" class="ic i-calendar-heart"></i><span>日子</span>
+          </button>
+          <button class="primary write" data-act="new">
+            <i aria-hidden="true" class="ic i-plus-lg"></i><span>写手记</span>
+          </button>
+        </nav>
+        <section class="archive" id="archive" aria-label="按月翻阅" hidden></section>
+        <div class="top-tools" hidden>
+          <button class="tool" data-act="share" title="{{invite}}" aria-label="{{invite}}">
+            <i aria-hidden="true" class="ic i-people"></i><span>{{invite}}</span>
+          </button>
+          <button class="tool" data-act="settings" title="手记设置" aria-label="手记设置">
+            <i aria-hidden="true" class="ic i-sliders"></i><span>手记设置</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap" id="app" tabindex="-1" aria-busy="true">
+      <div class="loading" role="status">正在打开手记…</div>
+    </main>
+    <dialog id="modal" aria-labelledby="modal-title"></dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

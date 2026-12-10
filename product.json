@@ -1,0 +1,20 @@
+{
+  "name": "朝夕手记",
+  "family": false,
+  "id": "chaoxi-journal",
+  "folder": "ChaoxiJournal",
+  "port": 47831,
+  "cookie": "cx_guest",
+  "pref": "chaoxi.",
+  "version": "1.2.0",
+  "defaultName": "我们的日常",
+  "categories": [
+    "日常",
+    "约会",
+    "旅行",
+    "纪念日"
+  ],
+  "cover": "shore",
+  "invite": "邀请爱人",
+  "sinceLabel": "在一起的日期"
+}

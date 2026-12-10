@@ -1,0 +1,290 @@
+/* Dates and people are shared with the existing journal and photo views. */
+.dates-page {
+  padding-top: 24px;
+}
+.date-heading,
+.date-panel h2,
+.people-filter,
+.memory-picker,
+.person-choices,
+.reader-people {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.date-heading,
+.memory-picker {
+  justify-content: space-between;
+}
+.date-heading {
+  margin-bottom: 18px;
+}
+.date-heading h1 {
+  font: 600 clamp(28px, 3vw, 38px) / 1.3 var(--display);
+}
+.date-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.date-panel {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  min-width: 0;
+}
+.date-panel h2 {
+  margin: 0 0 13px;
+  font: 600 21px/1.5 var(--serif);
+}
+.date-panel h2 .ic {
+  color: var(--clay);
+  font-size: 18px;
+}
+.occasion,
+.memory-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  text-align: start;
+  min-height: 65px;
+  border-top: 1px solid var(--line);
+  padding: 11px 1px;
+  color: var(--ink);
+}
+.occasion-copy,
+.memory-row > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+.occasion-copy strong,
+.memory-row strong {
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.occasion-copy small,
+.memory-row small,
+.memory-empty {
+  color: var(--muted);
+  font-size: 13px;
+}
+.occasion > .ic,
+.memory-row > .ic {
+  color: var(--muted);
+  font-size: 13px;
+}
+.count-tile,
+.memory-photo {
+  flex: 0 0 59px;
+  min-height: 54px;
+  border-radius: 9px;
+  background: #edf0e5;
+  color: var(--fern);
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 2px;
+  line-height: 1.05;
+}
+.count-tile b {
+  font:
+    600 25px/1.1 var(--numbers),
+    var(--sans);
+}
+.count-tile small {
+  font-size: 11px;
+}
+.is-today .count-tile {
+  background: #f5dfc6;
+  color: var(--clay);
+}
+.past-days summary {
+  cursor: pointer;
+  padding-block: 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.memory-picker {
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  margin-bottom: 10px;
+}
+.memory-picker label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.memory-picker input,
+.people-filter select {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 5px 8px;
+  min-height: 44px;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 16px;
+}
+.memory-empty {
+  margin: 12px 0 4px;
+  line-height: 1.7;
+}
+.memory-photo {
+  height: 55px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.memory-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.people-filter {
+  font-size: 13px;
+  color: var(--muted);
+  flex-wrap: wrap;
+  margin: 9px 0 0;
+}
+.people-filter select {
+  max-width: min(220px, 100%);
+  font-size: 14px;
+}
+.compose-people {
+  grid-column: 1/-1;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  min-width: 0;
+}
+.person-choices {
+  flex-wrap: wrap;
+  gap: 3px 8px;
+}
+.person-choices button {
+  font-size: 13px;
+  min-height: 40px;
+  border-radius: 6px;
+  padding: 3px 8px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.person-choices button[aria-pressed="true"] {
+  font-weight: 650;
+  color: var(--fern);
+  background: var(--fern-soft);
+}
+.reader-people {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  margin: 4px 0 14px;
+  color: var(--clay);
+  display: block;
+}
+@media (max-width: 899px) {
+  .date-columns {
+    grid-template-columns: 1fr;
+  }
+  .date-panel {
+    padding: 16px;
+  }
+}
+@media (max-width: 759px) {
+  .dates-page {
+    padding-top: 15px;
+  }
+  .date-heading {
+    margin-bottom: 12px;
+  }
+  .person-choices button {
+    min-height: 44px;
+  }
+  .people-filter select {
+    font-size: 16px;
+  }
+}
+@media (hover: hover) {
+  button.occasion:hover,
+  .memory-row:hover {
+    background: var(--page);
+  }
+  .person-choices button:hover {
+    background: var(--fern-soft);
+  }
+}
+:root[data-product="family-journal"] {
+  --page: #f8f4ec;
+  --paper: #fffcf5;
+  --fern: #653b30;
+  --fern-soft: #f1e2d5;
+  --clay: #9b4934;
+  --ink: #392f29;
+  --line: #e4d8c8;
+}
+[data-product="family-journal"] .cover-photo {
+  object-position: 65% 47%;
+}
+[data-product="family-journal"] .cover::before {
+  background:
+    linear-gradient(90deg, #39271fd4, #39271f49 50%, transparent 79%),
+    linear-gradient(0deg, #31231ab0, transparent 46%);
+}
+[data-product="family-journal"] .cat1 {
+  background: #f4dfc8;
+  color: #77452a;
+}
+[data-product="family-journal"] .cat2 {
+  background: #e4ecd8;
+  color: #445638;
+}
+[data-product="family-journal"] .cat3 {
+  background: #e0ece9;
+  color: #3d5e55;
+}
+[data-product="family-journal"] .cat4 {
+  background: #f6ded5;
+  color: #864834;
+}
+[data-product="family-journal"] .count-tile {
+  background: #f3e5d6;
+}
+@media (min-width: 1160px) {
+  [data-product="family-journal"] .topbar {
+    background: linear-gradient(150deg, #78483a, #593628 70%, #4c3027);
+  }
+  [data-product="family-journal"] .tab.active {
+    background: #875641;
+    box-shadow: inset 3px 0 #f3c098;
+  }
+  [data-product="family-journal"] .tab,
+  [data-product="family-journal"] .tool,
+  [data-product="family-journal"] .archive-month {
+    color: #f9ebdb;
+  }
+  [data-product="family-journal"] .archive h2,
+  [data-product="family-journal"] .archive-month small {
+    color: #decabb;
+  }
+}
+
+.date-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+@media (max-width: 400px) {
+  .date-actions > * {
+    padding-inline: 9px;
+  }
+}
